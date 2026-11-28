@@ -995,10 +995,9 @@ export function initRossMods() {
             return;
         }
 
-        //Enter to send when send_textarea in focus
+        // Command+Enter sends; plain Enter stays available for IME confirmation and newlines.
         if (document.activeElement == hotkeyTargets.send_textarea) {
-            const sendOnEnter = shouldSendOnEnter();
-            if (!event.isComposing && !event.shiftKey && !event.ctrlKey && !event.altKey && event.key == 'Enter' && sendOnEnter) {
+            if (!event.isComposing && event.keyCode !== 229 && event.metaKey && !event.shiftKey && !event.ctrlKey && !event.altKey && event.key == 'Enter') {
                 event.preventDefault();
                 sendTextareaMessage();
                 return;
