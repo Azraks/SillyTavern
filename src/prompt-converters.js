@@ -1304,6 +1304,29 @@ export function calculateGoogleBudgetTokens(maxTokens, reasoningEffort, model) {
         return null;
     }
 
+    // Gemini 4 Argon accepts thinkingLevel low/medium/high only:
+    // thinkingBudget and "minimal" are rejected with HTTP 400.
+    function getGemini4Level() {
+        switch (reasoningEffort) {
+            case REASONING_EFFORT.auto:
+                return null;
+            case REASONING_EFFORT.min:
+            case REASONING_EFFORT.low:
+                return 'low';
+            case REASONING_EFFORT.medium:
+                return 'medium';
+            case REASONING_EFFORT.high:
+            case REASONING_EFFORT.max:
+                return 'high';
+        }
+
+        return null;
+    }
+
+    if (/gemini-4-argon/.test(model)) {
+        return getGemini4Level();
+    }
+
     if (/gemini-3[.\d]*-pro/.test(model)) {
         return getGemini3ProBudget();
     }
